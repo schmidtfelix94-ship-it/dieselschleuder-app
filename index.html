@@ -19,18 +19,72 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://instiszuhause.tailb6b386.ts.net:8443/" title="T4 Betatest"
+<iframe id="app" title="T4 Betatest"
         allow="fullscreen" referrerpolicy="no-referrer"></iframe>
 <div id="hint" hidden>
-  <p><b>Im Moment nicht erreichbar</b><span>Bitte versuche es später noch einmal.</span></p>
+  <p><b id="h-t"></b><span id="h-s"></span></p>
 </div>
-<noscript><div id="hint"><p><b>JavaScript fehlt</b><span>Für den Betatest bitte JavaScript im Browser einschalten.</span></p></div></noscript>
+<noscript><div id="hint"><p><b>JavaScript fehlt</b><span>Für den Betatest bitte JavaScript im Browser einschalten.</span></p>
+<p><b>JavaScript is missing</b><span>Please switch on JavaScript in your browser for the beta test.</span></p></div></noscript>
 <script>
-  (function(){
-    var f=document.getElementById('app'), hint=document.getElementById('hint'), ok=false;
-    f.addEventListener('load', function(){ ok=true; hint.hidden=true; });
-    setTimeout(function(){ if(!ok) hint.hidden=false; }, 8000);
-  })();
+(function(){
+  var ZIEL = "https://instiszuhause.tailb6b386.ts.net:8443/";
+  var TEXTE = {
+    de:{t:"T4 Betatest",f:"T4 Betatest",ot:"Im Moment nicht erreichbar",os:"Bitte versuche es später noch einmal."},
+    en:{t:"T4 beta test",f:"T4 beta test",ot:"Not reachable right now",os:"Please try again later."},
+    ru:{t:"Бета-тест T4",f:"Бета-тест T4",ot:"Сейчас недоступно",os:"Пожалуйста, попробуйте позже."},
+    tr:{t:"T4 beta testi",f:"T4 beta testi",ot:"Şu anda ulaşılamıyor",os:"Lütfen daha sonra tekrar deneyin."},
+    fr:{t:"Bêta test T4",f:"Bêta test T4",ot:"Pas accessible pour le moment",os:"Merci de réessayer plus tard."},
+    es:{t:"Prueba beta T4",f:"Prueba beta T4",ot:"No disponible ahora mismo",os:"Inténtalo de nuevo más tarde."},
+    it:{t:"Beta test T4",f:"Beta test T4",ot:"Non raggiungibile in questo momento",os:"Riprova più tardi."},
+    pl:{t:"Test beta T4",f:"Test beta T4",ot:"Chwilowo niedostępne",os:"Spróbuj ponownie później."},
+    nl:{t:"T4 bètatest",f:"T4 bètatest",ot:"Nu niet bereikbaar",os:"Probeer het later opnieuw."},
+    pt:{t:"Teste beta T4",f:"Teste beta T4",ot:"Não está acessível neste momento",os:"Tente novamente mais tarde."},
+    cs:{t:"Beta test T4",f:"Beta test T4",ot:"Teď není dostupné",os:"Zkuste to prosím později."},
+    sk:{t:"Beta test T4",f:"Beta test T4",ot:"Teraz nie je dostupné",os:"Skúste to prosím neskôr."},
+    hu:{t:"T4 bétat teszt",f:"T4 bétat teszt",ot:"Most nem érhető el",os:"Kérjük, próbálja később."},
+    ro:{t:"Test beta T4",f:"Test beta T4",ot:"Momentan nu este disponibil",os:"Încearcă din nou mai târziu."},
+    bg:{t:"Бета тест T4",f:"Бета тест T4",ot:"В момента не е достъпно",os:"Моля, опитайте по-късно."},
+    hr:{t:"Beta test T4",f:"Beta test T4",ot:"Trenutačno nije dostupno",os:"Pokušajte ponovno kasnije."},
+    sr:{t:"Beta test T4",f:"Beta test T4",ot:"Trenutno nije dostupno",os:"Pokušajte ponovo kasnije."},
+    uk:{t:"Бета-тест T4",f:"Бета-тест T4",ot:"Зараз недоступно",os:"Будь ласка, спробуйте пізніше."},
+    da:{t:"T4 betatest",f:"T4 betatest",ot:"Ikke tilgængelig lige nu",os:"Prøv igen senere."},
+    sv:{t:"T4 betatest",f:"T4 betatest",ot:"Inte nåbar just nu",os:"Försök igen senare."},
+    no:{t:"T4 betatest",f:"T4 betatest",ot:"Ikke tilgjengelig akkurat nå",os:"Prøv igjen senere."},
+    fi:{t:"T4 betatesti",f:"T4 betatesti",ot:"Ei juuri nyt saatavilla",os:"Yritä myöhemmin uudelleen."},
+    el:{t:"Δοκιμή beta T4",f:"Δοκιμή beta T4",ot:"Δεν είναι διαθέσιμο αυτή τη στιγμή",os:"Δοκίμασε ξανά αργότερα."},
+    et:{t:"T4 beetatest",f:"T4 beetatest",ot:"Praegu ei ole kättesaadav",os:"Palun proovi hiljem uuesti."},
+    lv:{t:"T4 beta tests",f:"T4 beta tests",ot:"Šobrīd nav pieejams",os:"Lūdzu, mēģini vēlāk."},
+    lt:{t:"T4 beta testas",f:"T4 beta testas",ot:"Šiuo metu nepasiekiama",os:"Pabandyk vėliau."},
+    sl:{t:"Beta test T4",f:"Beta test T4",ot:"Trenutno ni dosegljivo",os:"Poskusite pozneje."}
+  };
+
+  function sprache(){
+    var m = /[?&]lang=([a-zA-Z-]+)/.exec(location.search);
+    if (m) {
+      var w = m[1].toLowerCase().split("-")[0];
+      if (TEXTE[w]) return w;
+    }
+    var liste = navigator.languages || [navigator.language || "de"];
+    for (var i = 0; i < liste.length; i++) {
+      var k = String(liste[i] || "").toLowerCase().split("-")[0];
+      if (TEXTE[k]) return k;
+    }
+    return "de";
+  }
+
+  var s = sprache(), d = TEXTE[s];
+  document.documentElement.lang = s;
+  document.title = d.t;
+  document.getElementById("h-t").textContent = d.ot;
+  document.getElementById("h-s").textContent = d.os;
+
+  var f = document.getElementById("app"), hint = document.getElementById("hint"), ok = false;
+  f.title = d.f;
+  f.src = ZIEL + "?lang=" + s;
+  f.addEventListener("load", function(){ ok = true; hint.hidden = true; });
+  setTimeout(function(){ if (!ok) hint.hidden = false; }, 8000);
+})();
 </script>
 </body>
 </html>
