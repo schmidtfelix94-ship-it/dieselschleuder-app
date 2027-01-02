@@ -10,7 +10,12 @@
   html,body{margin:0;padding:0;height:100%;background:#0b0d0c;color:#ece7dc;
     font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     overflow:hidden;-webkit-text-size-adjust:100%}
-  #app{display:block;border:0;width:100%;height:100vh;height:100dvh;background:#0b0d0c}
+  body{display:flex;flex-direction:column}
+  #app{display:block;border:0;width:100%;flex:1 1 auto;min-height:0;height:auto;background:#0b0d0c}
+  .fuss{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:34px;
+    border-top:1px solid #1d2320;background:#0b0d0c;font-size:11px;letter-spacing:.06em;color:#9aa39d}
+  .fuss a{color:#9aa39d;text-decoration:none;margin:0 .55em}
+  .fuss a:hover{color:#ece7dc}
   #hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
     text-align:center;padding:24px;line-height:1.55;font-size:15px;background:#0b0d0c}
   #hint[hidden]{display:none}
@@ -21,6 +26,7 @@
 <body>
 <iframe id="app" title="T4 Betatest"
         allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+<footer class="fuss"><a id="l-imp" href="https://dieselschleuder.de/impressum.html">Impressum</a><a id="l-dat" href="https://dieselschleuder.de/datenschutz.html">Datenschutz</a></footer>
 <div id="hint" hidden>
   <p><b id="h-t"></b><span id="h-s"></span></p>
 </div>
@@ -79,6 +85,13 @@
   document.getElementById("h-t").textContent = d.ot;
   document.getElementById("h-s").textContent = d.os;
 
+  var l = (s === "de") ? "de" : "en";
+  var a1 = document.getElementById("l-imp"), a2 = document.getElementById("l-dat");
+  a1.href = "https://dieselschleuder.de/impressum.html?lang=" + l;
+  a2.href = "https://dieselschleuder.de/datenschutz.html?lang=" + l;
+  a1.textContent = (l === "de") ? "Impressum" : "Legal notice";
+  a2.textContent = (l === "de") ? "Datenschutz" : "Privacy policy";
+
   var f = document.getElementById("app"), hint = document.getElementById("hint"), ok = false;
   f.title = d.f;
   f.src = ZIEL + "?lang=" + s;
@@ -88,3 +101,4 @@
 </script>
 </body>
 </html>
+
